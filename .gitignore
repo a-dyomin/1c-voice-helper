@@ -5,3 +5,4 @@ __pycache__/
 backend/data/state.json
 *.log
 .pilot.pid
+*.egg-info/
