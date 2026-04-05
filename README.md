@@ -1,6 +1,6 @@
-# OneC AI Control Hub
+# 1c-voice-helper
 
-Отдельный проект в `C:\prj\onec-ai-control-hub` для универсального AI-помощника по любым 1С.
+Отдельный проект в `C:\prj\1c-voice-helper` для универсального AI-помощника по любым 1С.
 
 ## Что уже реализовано
 
@@ -31,7 +31,7 @@
 ## Запуск
 
 ```powershell
-Set-Location C:\prj\onec-ai-control-hub
+Set-Location C:\prj\1c-voice-helper
 python -m pip install -e .
 python -m uvicorn app.main:app --host 0.0.0.0 --port 8200 --app-dir backend
 ```
