@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1C AI Control Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <main class="page">
+      <section class="hero card">
+        <p class="eyebrow">Universal 1C AI Assistant</p>
+        <h1>Подключайте 1С, обучайте агента и управляйте голосом</h1>
+        <p class="hero-text">
+          Изоляция по tenant: каждый пользователь видит только свой контур и свои подключения к 1С.
+        </p>
+
+        <div class="auth-scope">
+          <label>
+            Tenant ID
+            <input id="tenantId" placeholder="company_a_prod" />
+          </label>
+          <label>
+            Email
+            <input id="authEmail" type="email" placeholder="owner@company.ru" />
+          </label>
+          <label>
+            Password
+            <input id="authPassword" type="password" placeholder="минимум 8 символов" />
+          </label>
+          <div class="auth-actions">
+            <button id="loginBtn" class="btn-secondary" type="button">Войти</button>
+            <button id="registerBtn" class="btn-ghost" type="button">Регистрация</button>
+            <button id="logoutBtn" class="btn-ghost" type="button">Выйти</button>
+          </div>
+        </div>
+        <p id="authStatus" class="status-line"></p>
+      </section>
+
+      <section class="layout">
+        <article class="card">
+          <h2>Новое подключение</h2>
+          <form id="connectionForm" class="form-grid">
+            <label>
+              Название подключения
+              <input id="name" required placeholder="Например: Бухгалтерия PROD" />
+            </label>
+            <label>
+              Базовый URL 1С
+              <input id="baseUrl" required placeholder="https://example.ru/base" />
+            </label>
+            <label>
+              Имя базы (опционально)
+              <input id="infobaseName" placeholder="erp_main" />
+            </label>
+            <label>
+              Канал интеграции
+              <select id="channel">
+                <option value="http_service">HTTP service (/hs)</option>
+                <option value="odata">OData</option>
+                <option value="com">COM connector</option>
+              </select>
+            </label>
+            <label>
+              Путь сервиса
+              <input id="servicePath" value="/hs/voice_assistant/command" />
+            </label>
+            <label>
+              Логин
+              <input id="username" placeholder="svc_ai_1c" />
+            </label>
+            <label>
+              Пароль
+              <input id="password" type="password" placeholder="••••••••" />
+            </label>
+            <label>
+              API token (если используется)
+              <input id="apiToken" placeholder="token..." />
+            </label>
+            <label class="full">
+              Endpoint AI-агента (опционально)
+              <input id="agentEndpoint" placeholder="https://agent.company.ru/v1/execute" />
+            </label>
+            <button type="submit" class="btn-primary full">Сохранить подключение</button>
+          </form>
+          <p id="connectionStatus" class="status-line"></p>
+        </article>
+
+        <article class="card">
+          <div class="row-head">
+            <h2>Подключения и обучение</h2>
+            <button id="refreshBtn" class="btn-ghost">Обновить</button>
+          </div>
+          <ul id="connectionsList" class="list"></ul>
+        </article>
+      </section>
+
+      <section class="layout">
+        <article class="card">
+          <h2>Голосовое управление</h2>
+          <label>
+            Подключение
+            <select id="voiceConnection"></select>
+          </label>
+          <div class="voice-row">
+            <textarea id="commandText" rows="4" placeholder="Проведи зарплату за март 2026"></textarea>
+            <button id="voiceBtn" class="btn-ghost">Голос</button>
+          </div>
+          <div class="voice-actions">
+            <button id="sendCommandBtn" class="btn-primary">Отправить команду</button>
+            <input id="confirmActionId" placeholder="confirm_action_id для подтверждения" />
+            <button id="confirmBtn" class="btn-secondary">Подтвердить действие</button>
+          </div>
+          <p id="voiceStatus" class="status-line"></p>
+          <pre id="voiceResult" class="result"></pre>
+        </article>
+
+        <article class="card">
+          <h2>Процесс обучения</h2>
+          <p class="muted">После сохранения подключения исследование и обучение запускаются автоматически.</p>
+          <ul id="jobsList" class="list"></ul>
+        </article>
+      </section>
+
+      <section class="layout">
+        <article class="card">
+          <h2>Что найдено в базе 1С</h2>
+          <label>
+            Подключение для просмотра
+            <select id="inspectionConnection"></select>
+          </label>
+          <p id="inspectionStatus" class="status-line"></p>
+          <pre id="inspectionReport" class="result"></pre>
+        </article>
+
+        <article class="card">
+          <h2>Стандартные голосовые сценарии</h2>
+          <p class="muted">Сценарии формируются автоматически по доступным внутренностям изученной базы.</p>
+          <ul id="scenariosList" class="list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="connectionItemTpl">
+      <li class="list-item">
+        <div>
+          <p class="item-title"></p>
+          <p class="item-sub"></p>
+        </div>
+        <div class="item-actions">
+          <span class="badge"></span>
+          <button class="btn-secondary train-btn">Обучить</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="jobItemTpl">
+      <li class="list-item">
+        <div>
+          <p class="item-title"></p>
+          <p class="item-sub"></p>
+        </div>
+        <div class="progress-wrap">
+          <span class="badge"></span>
+          <div class="progress"><div class="bar"></div></div>
+        </div>
+      </li>
+    </template>
+
+    <template id="scenarioItemTpl">
+      <li class="list-item scenario-item">
+        <div>
+          <p class="item-title"></p>
+          <p class="item-sub scenario-desc"></p>
+          <p class="item-sub scenario-reason"></p>
+          <p class="item-sub scenario-example"></p>
+        </div>
+        <span class="badge"></span>
+      </li>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+backend/data/state.json
+*.log
+.pilot.pid
